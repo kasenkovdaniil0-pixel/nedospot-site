@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <script>
     /* язык — до отрисовки: тот же выбор, что на страницах документов */
     (function () {
@@ -81,6 +81,7 @@
       <path d="M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
     </symbol>
     <!-- значки для раздела NedoSpot Plus -->
+    <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></symbol>
     <symbol id="p-speed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="m12 13 4-4.5"/><circle cx="12" cy="13.2" r="1.3"/></g></symbol>
     <symbol id="p-vinyl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 6.2a5.8 5.8 0 0 1 5.8 5.8M6.2 12A5.8 5.8 0 0 0 12 17.8"/></g></symbol>
     <symbol id="p-fade" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c5 0 7 10 12 10h6"/><path d="M3 17c5 0 7-10 12-10h6"/></g></symbol>
@@ -404,41 +405,42 @@
         </div>
 
         <!-- Тарифы -->
-        <div class="plans" role="list">
-          <article class="plan" role="listitem" data-reveal data-spot style="--d:0ms">
+        <div class="plans">
+          <a class="plan" href="https://funpay.com/lots/offer?id=83517798" target="_blank" rel="noopener" data-reveal data-spot style="--d:0ms">
             <h3 class="plan-name" data-i="pl.7d">7 дней</h3>
             <div class="plan-price"><b>79&nbsp;₽</b></div>
             <p class="plan-meta"><span class="plan-note" data-i="pl.nodisc">Без скидки</span></p>
-          </article>
-          <article class="plan" role="listitem" data-reveal data-spot style="--d:80ms">
+            <span class="plan-buy"><span data-i="pl.buy">Купить на FunPay</span><svg aria-hidden="true"><use href="#i-ext"/></svg></span>
+          </a>
+          <a class="plan" href="https://funpay.com/lots/offer?id=83517964" target="_blank" rel="noopener" data-reveal data-spot style="--d:80ms">
             <h3 class="plan-name" data-i="pl.1m">1 месяц</h3>
             <div class="plan-price"><b>149&nbsp;₽</b><s>316&nbsp;₽</s></div>
             <p class="plan-meta"><span class="plan-off">−53%</span><span class="plan-save" data-i="pl.s1m">Экономия 167&nbsp;₽</span></p>
-          </article>
-          <article class="plan" role="listitem" data-reveal data-spot style="--d:160ms">
+            <span class="plan-buy"><span data-i="pl.buy">Купить на FunPay</span><svg aria-hidden="true"><use href="#i-ext"/></svg></span>
+          </a>
+          <a class="plan" href="https://funpay.com/lots/offer?id=83518127" target="_blank" rel="noopener" data-reveal data-spot style="--d:160ms">
             <h3 class="plan-name" data-i="pl.6m">6 месяцев</h3>
             <div class="plan-price"><b>599&nbsp;₽</b><s>1&nbsp;896&nbsp;₽</s></div>
             <p class="plan-meta"><span class="plan-off">−68%</span><span class="plan-save" data-i="pl.s6m">Экономия 1&nbsp;297&nbsp;₽</span></p>
-          </article>
-          <article class="plan plan-best" role="listitem" data-reveal data-spot style="--d:240ms">
+            <span class="plan-buy"><span data-i="pl.buy">Купить на FunPay</span><svg aria-hidden="true"><use href="#i-ext"/></svg></span>
+          </a>
+          <a class="plan plan-best" href="https://funpay.com/lots/offer?id=83518218" target="_blank" rel="noopener" data-reveal data-spot style="--d:240ms">
             <span class="plan-tag" data-i="pl.best">Выгоднее всего</span>
             <h3 class="plan-name" data-i="pl.1y">1 год</h3>
             <div class="plan-price"><b>999&nbsp;₽</b><s>3&nbsp;792&nbsp;₽</s></div>
             <p class="plan-meta"><span class="plan-off">−74%</span><span class="plan-save" data-i="pl.s1y">Экономия 2&nbsp;793&nbsp;₽</span></p>
-          </article>
-          <article class="plan plan-life" role="listitem" data-reveal data-spot style="--d:320ms">
+            <span class="plan-buy"><span data-i="pl.buy">Купить на FunPay</span><svg aria-hidden="true"><use href="#i-ext"/></svg></span>
+          </a>
+          <a class="plan plan-life" href="https://funpay.com/lots/offer?id=83518343" target="_blank" rel="noopener" data-reveal data-spot style="--d:320ms">
             <h3 class="plan-name" data-i="pl.life">Навсегда</h3>
             <div class="plan-price"><b>4&nbsp;999&nbsp;₽</b></div>
             <p class="plan-meta"><span class="plan-lt">Lifetime</span><span class="plan-save plan-save-lt" data-i="pl.slife">Один платёж</span></p>
-          </article>
-        </div>
-        <div class="plans-foot" data-reveal>
-          <p data-i="pl.how">Plus оформляется в&nbsp;приложении NedoSpot.</p>
-          <a class="plans-cta" href="#download"><span data-i="pl.cta">Скачать NedoSpot</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+            <span class="plan-buy"><span data-i="pl.buy">Купить на FunPay</span><svg aria-hidden="true"><use href="#i-ext"/></svg></span>
+          </a>
         </div>
 
         <!-- Преимущества Plus -->
-        <h3 class="perks-title" data-reveal><span aria-hidden="true">✨</span> <span data-i="pk.title">Преимущества NedoSpot Plus</span></h3>
+        <h3 class="perks-title" data-reveal><svg class="perks-star" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="star-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cad8"/><stop offset=".5" stop-color="#d6cdf6"/><stop offset="1" stop-color="#cadff6"/></linearGradient></defs><path fill="url(#star-g)" d="M14 3c.9 6.6 3.6 9.3 10.2 10.2C17.6 14.1 14.9 16.8 14 23.4 13.1 16.8 10.4 14.1 3.8 13.2 10.4 12.3 13.1 9.6 14 3Z"/><path fill="url(#star-g)" opacity=".75" d="M24.5 19c.4 3 1.6 4.2 4.5 4.6-2.9.4-4.1 1.6-4.5 4.6-.4-3-1.6-4.2-4.5-4.6 2.9-.4 4.1-1.6 4.5-4.6Z"/></svg><span data-i="pk.title">Преимущества NedoSpot Plus</span></h3>
         <ul class="perks">
           <li class="perk" data-reveal data-spot>
             <span class="perk-ic" aria-hidden="true"><svg><use href="#p-speed"/></svg></span>
@@ -686,7 +688,7 @@
   </div>
 
   <script src="js/flowers.js?v=5"></script>
-  <script src="js/i18n.js?v=2"></script>
+  <script src="js/i18n.js?v=3"></script>
   <script src="js/main.js?v=11"></script>
 </body>
 </html>
