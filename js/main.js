@@ -178,7 +178,7 @@
         navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top', 'features', 'interface', 'advantages', 'faq', 'download'].forEach(function (id) {
+    ['top', 'features', 'interface', 'advantages', 'plus', 'faq', 'download'].forEach(function (id) {
       var s = doc.getElementById(id);
       if (s) sio.observe(s);
     });
