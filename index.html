@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
   <script>
     /* язык — до отрисовки: тот же выбор, что на страницах документов */
     (function () {
@@ -200,6 +200,8 @@
             <svg class="chev" width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg>
           </a>
         </div>
+        <!-- Выбор системы на первом экране: Windows / Android / Linux. Заполняет js/main.js -->
+        <div class="hero-os hero-fade" style="--d:1.3s" data-hero-os hidden></div>
       </div>
 
       <p class="hero-meta hero-fade" style="--d:1.6s" data-hero-meta>Windows · Android · Linux</p>
@@ -709,6 +711,6 @@
 
   <script src="js/flowers.js?v=5"></script>
   <script src="js/i18n.js?v=6"></script>
-  <script src="js/main.js?v=15"></script>
+  <script src="js/main.js?v=16"></script>
 </body>
 </html>

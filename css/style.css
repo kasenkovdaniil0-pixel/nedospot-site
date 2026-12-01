@@ -2436,3 +2436,28 @@ a.plan:hover .plan-buy svg { transform: translate(2px, -2px); }
   .dl-btn { padding: 12px; }
   .dl-btn span { display: none; }
 }
+
+/* первый экран: выбор системы под кнопкой «Скачать» */
+.hero-os[hidden] { display: none; }
+.hero-os { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.os-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: rgba(14, 14, 15, 0.55);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.os-chip svg { width: 16px; height: 16px; flex: none; }
+.os-chip .os-chip-dl { width: 13px; height: 13px; opacity: 0.55; transition: opacity 0.3s ease; }
+.os-chip:hover { color: var(--ink); background: rgba(24, 24, 26, 0.7); box-shadow: inset 0 0 0 1px rgba(245, 242, 236, 0.45); transform: translateY(-2px); }
+.os-chip:hover .os-chip-dl { opacity: 1; }
+.os-chip.is-mine { color: var(--ink); background: rgba(30, 30, 32, 0.72); box-shadow: inset 0 0 0 1.5px rgba(245, 242, 236, 0.7); }
+@media (hover: none) { .os-chip:hover { transform: none; } }

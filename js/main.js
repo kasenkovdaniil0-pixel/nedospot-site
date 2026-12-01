@@ -815,7 +815,19 @@
       { k: 'linux', name: 'Linux', icon: 'i-os-linux', type: 'AppImage' }
     ];
 
+    var heroOs = $('[data-hero-os]');
+
     var render = function () {
+      // первый экран: три кнопки систем под «Скачать», своя подсвечена
+      if (heroOs) {
+        heroOs.innerHTML = CARDS.filter(function (c) { return files[c.k]; }).map(function (c) {
+          var f = files[c.k];
+          return '<a class="os-chip' + (c.k === main ? ' is-mine' : '') + '" href="' + esc(f.url) + '" title="' + esc(T('dl.btn.' + c.k) + ' · ' + c.type + ' · ' + fmtSize(f.size)) + '">' +
+            '<svg aria-hidden="true"><use href="#' + c.icon + '"/></svg><span>' + c.name + '</span>' +
+            '<svg class="os-chip-dl" aria-hidden="true"><use href="#i-down"/></svg></a>';
+        }).join('');
+        heroOs.hidden = false;
+      }
       if (cards) {
         cards.innerHTML = CARDS.filter(function (c) { return files[c.k]; }).map(function (c) {
           var f = files[c.k];
