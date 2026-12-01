@@ -726,9 +726,19 @@
     var vh = window.innerHeight;
     if (nav) nav.classList.toggle('scrolled', y > 30);
 
-    if (heroInner && !reduced && y < vh * 1.2) {
-      heroInner.style.transform = 'translate3d(0,' + (y * 0.3).toFixed(1) + 'px,0)';
-      heroInner.style.opacity = Math.max(0, 1 - y / (vh * 0.65)).toFixed(3);
+    if (heroInner && !reduced) {
+      // нижний край содержимого первого экрана (без внутреннего отступа снизу), на странице
+      var heroBottom = heroInner.offsetTop + heroInner.offsetHeight - (parseFloat(getComputedStyle(heroInner).paddingBottom) || 0);
+      if (heroBottom > vh * 0.95 || heroInner.closest('.has-cards')) {
+        // содержимое выше экрана (телефон, карточки систем): не сдвигаем и не растворяем, пока его
+        // нижний край не подойдёт к верху — иначе карточки пропадают, когда до них долистываешь
+        var left = heroBottom - y;
+        heroInner.style.transform = '';
+        heroInner.style.opacity = Math.min(1, Math.max(0, (left - 60) / (vh * 0.3))).toFixed(3);
+      } else if (y < vh * 1.2) {
+        heroInner.style.transform = 'translate3d(0,' + (y * 0.3).toFixed(1) + 'px,0)';
+        heroInner.style.opacity = Math.max(0, 1 - y / (vh * 0.65)).toFixed(3);
+      }
     }
 
     if (mWords.length && !reduced) {
