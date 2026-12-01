@@ -783,6 +783,7 @@
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   // files: { version, win, android, linux, deb } — у каждого файла { file, size, url }
+  var dlRender = null;
   var showDownloads = function (files) {
     var os = detectOS();
     var main = { win: 'win', linux: 'linux', android: 'android' }[os] || '';
@@ -848,9 +849,26 @@
           ' · <a href="' + RELEASES + '" target="_blank" rel="noopener">' + T('plat.all') + '</a>';
       }
     };
+    // при смене языка перерисовываем последние показанные файлы (подписку на язык ставим один раз)
+    var first = !dlRender;
+    dlRender = render;
     render();
-    onLang(render);
+    if (first) onLang(function () { dlRender(); });
   };
+
+  // Файлы текущего выпуска вписаны прямо в сайт: карточки видны сразу и даже без ответа GitHub
+  // (у GitHub лимит — 60 запросов в час с одного адреса, в мобильном интернете он быстро кончается).
+  // При новом выпуске обновить этот список; до этого GitHub сам подставит более новую версию, если ответит.
+  var DL_BASE = 'https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases/download/v1.0.1/';
+  var dlFile = function (name, size) { return { file: name, size: size, url: DL_BASE + name }; };
+  var BUILT_IN = {
+    version: '1.0.1',
+    win: dlFile('NedoSpot-Setup-1.0.1.exe', 197318246),
+    android: dlFile('NedoSpot-Android-1.0.0.apk', 19044891),
+    linux: dlFile('NedoSpot-1.0.1.AppImage', 224103613),
+    deb: dlFile('NedoSpot-1.0.1-amd64.deb', 193546980)
+  };
+  if (releaseLinks.length) showDownloads(BUILT_IN);
 
   if (releaseLinks.length && window.fetch) {
     var ctrl = 'AbortController' in window ? new AbortController() : null;
@@ -871,7 +889,8 @@
           linux: find(/\.AppImage$/i),
           deb: find(/\.deb$/i)
         };
-        if (files.win || files.android || files.linux) showDownloads(files);
+        // перерисовываем, только если на GitHub вышла другая версия и в ней есть файлы
+        if (files.version && files.version !== BUILT_IN.version && (files.win || files.android || files.linux)) showDownloads(files);
       })
       .catch(function () { clearTimeout(timer); });
   }
