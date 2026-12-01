@@ -807,6 +807,10 @@
     });
     // Наверху вместо кнопок — карточки, своя система подсвечена
     if (heroActions) heroActions.hidden = true;
+    var heroMore = $('[data-hero-more]');
+    if (heroMore) heroMore.hidden = false;
+    var heroSec = $('.hero');
+    if (heroSec) heroSec.classList.add('has-cards');
     if (platIcon) platIcon.style.display = 'none';
 
     var CARDS = [

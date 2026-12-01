@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=19">
   <script>
     /* язык — до отрисовки: тот же выбор, что на страницах документов */
     (function () {
@@ -193,6 +193,13 @@
         <!-- Выбор системы: три карточки (Windows, Android, Linux). Заполняет js/main.js и прячет кнопки ниже -->
         <p class="dl-note hero-fade" style="--d:1.1s" data-dl-note hidden></p>
         <div class="dl-cards dl-cards-hero hero-fade" style="--d:1.15s" id="get" data-dl-cards hidden></div>
+        <!-- «Узнать больше» — по центру под карточками (под средней) -->
+        <div class="hero-more hero-fade" style="--d:1.3s" data-hero-more hidden>
+          <a class="btn btn-ghost" href="#features" data-magnetic>
+            <span data-i="hero.more">Узнать больше</span>
+            <svg class="chev" width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+        </div>
         <!-- без скриптов — обычные кнопки -->
         <div class="hero-actions hero-fade" style="--d:1.15s" data-hero-actions>
           <a class="btn btn-primary" data-release href="https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases/latest" target="_blank" rel="noopener" data-magnetic>
@@ -626,13 +633,9 @@
             <span class="ico" aria-hidden="true"><svg><use href="#i-down"/></svg><svg><use href="#i-down"/></svg></span>
           </a>
         </div>
-        <!-- Плашки систем (заполняет js/main.js) и «Узнать больше» -->
+        <!-- Плашки систем (заполняет js/main.js) -->
         <div class="os-row" data-reveal style="--d:480ms">
           <span class="os-list" data-hero-os hidden></span>
-          <a class="os-chip os-more" href="#features">
-            <span data-i="hero.more">Узнать больше</span>
-            <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
-          </a>
         </div>
         <p class="platform" data-reveal style="--d:550ms">
           <svg aria-hidden="true"><use href="#i-win"/></svg>
@@ -718,6 +721,6 @@
 
   <script src="js/flowers.js?v=5"></script>
   <script src="js/i18n.js?v=6"></script>
-  <script src="js/main.js?v=17"></script>
+  <script src="js/main.js?v=19"></script>
 </body>
 </html>
