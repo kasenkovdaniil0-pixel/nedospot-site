@@ -12,8 +12,8 @@
   /* Строки, которые подставляет скрипт (их нет в разметке) */
   var RU_JS = {
     'meta.title': 'NedoSpot — Музыка. Ничего лишнего.',
-    'meta.desc': 'NedoSpot — музыкальный плеер для Windows без рекламы: живые тексты песен, темы, плейлисты, караоке и ранги за музыку.',
-    'meta.ogdesc': 'Музыкальный плеер для Windows без рекламы и лишнего шума.',
+    'meta.desc': 'NedoSpot — музыкальный плеер для Windows, Linux и Android без рекламы: живые тексты песен, темы, плейлисты, караоке и ранги за музыку.',
+    'meta.ogdesc': 'Музыкальный плеер для Windows, Linux и Android без рекламы и лишнего шума.',
     'menu.open': 'Открыть меню',
     'menu.close': 'Закрыть меню',
     'like.off': 'В любимые',
@@ -36,15 +36,29 @@
     'v.4.tab': 'Аврора', 'v.4.title': 'Тема «Аврора»', 'v.4.text': 'Одна из 7 тем оформления. Ещё есть Стекло, Неон, Терминал, Брутализм, Винил и Бумага.',
     'v.5.tab': 'Неон', 'v.5.title': 'Тема «Неон»', 'v.5.text': 'Тема меняет цвета всего окна — от кнопок до часов и календаря.',
     'plat.ver': 'Версия ',
-    'plat.rest': ' · Windows 10 и 11 (64-бит) · Linux — скоро · обновляется сам · ',
-    'plat.all': 'все версии'
+    'plat.all': 'все версии',
+    // скачивание под систему посетителя (пока только на localhost)
+    'dl.btn.win': 'Скачать для Windows',
+    'dl.btn.linux': 'Скачать для Linux',
+    'dl.btn.android': 'Скачать для Android',
+    'dl.btn.none': 'Выбрать систему',
+    'dl.mine': 'Твоя система',
+    'dl.get': 'Скачать',
+    'dl.s.win': 'Windows 10 и 11',
+    'dl.s.android': 'Android 8 и новее',
+    'dl.s.linux': 'Linux, 64‑бит',
+    'dl.deb.title': 'Пакет .deb для Ubuntu и Debian',
+    'dl.note.none': 'Для iPhone и Mac версии пока нет — можно скачать для другой системы:',
+    'dl.hint.android': 'Телефон может спросить разрешение «Установка из неизвестных источников» — разреши его для браузера. Так бывает со всеми приложениями не из Google Play.',
+    'dl.dec': ',',
+    'dl.mb': 'МБ'
   };
 
   var EN = {
     // служебное
     'meta.title': 'NedoSpot — Music. Nothing extra.',
-    'meta.desc': 'NedoSpot is an ad-free music player for Windows: live lyrics, themes, playlists, karaoke and ranks for listening.',
-    'meta.ogdesc': 'An ad-free music player for Windows with nothing extra.',
+    'meta.desc': 'NedoSpot is an ad-free music player for Windows, Linux and Android: live lyrics, themes, playlists, karaoke and ranks for listening.',
+    'meta.ogdesc': 'An ad-free music player for Windows, Linux and Android with nothing extra.',
     'menu.open': 'Open menu',
     'menu.close': 'Close menu',
 
@@ -69,7 +83,7 @@
     'mm.privacy': 'Privacy',
 
     // главный экран
-    'hero.eyebrow': 'Music player for Windows',
+    'hero.eyebrow': 'Music player for Windows, Linux and Android',
     'hero.slogan': 'Music. <em>Nothing extra.</em>',
     'hero.desc': 'Discover a new way to listen to music. Your favourite tracks, handy tools and&nbsp;an atmosphere you’ll want to stay in. No ads and&nbsp;no needless interface limits.',
     'btn.dl': 'Download NedoSpot',
@@ -211,16 +225,29 @@
     'a.2': 'Of course. NedoSpot has no ads and is free to use. A NedoSpot Plus subscription helps support the project and adds extra useful features.',
     'a.3': 'A subscription with extra features: sound effects, shared rooms, a special look and more. Prices and the full list are in the <a href="#plus">NedoSpot Plus</a> section.',
     'a.4': 'Message us on Telegram — <a href="https://t.me/NedoSpot_Support" target="_blank" rel="noopener">@NedoSpot_Support</a>. More details on the <a href="/support">Support</a> page.',
-    'a.5': 'NedoSpot currently runs on Windows 10 and 11. Versions for Linux and Android are coming soon.',
+    'a.5': 'NedoSpot runs on Windows 10 and 11, on Linux (64-bit) and on phones with Android 8 or newer.',
 
     // установка
     'i.label': '06 — Install',
     'i.title': 'Your next favourite habit.',
     'i.sub': 'Open NedoSpot and&nbsp;feel music in a new way.',
-    'i.plat': 'For Windows 10 and 11 (64-bit) · Linux coming soon · updates itself · <a href="https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases" target="_blank" rel="noopener">all versions</a>',
+    'i.plat': 'Windows · Android · Linux · updates itself · <a href="https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases" target="_blank" rel="noopener">all versions</a>',
     'plat.ver': 'Version ',
-    'plat.rest': ' · Windows 10 and 11 (64-bit) · Linux coming soon · updates itself · ',
     'plat.all': 'all versions',
+    'dl.btn.win': 'Download for Windows',
+    'dl.btn.linux': 'Download for Linux',
+    'dl.btn.android': 'Download for Android',
+    'dl.btn.none': 'Choose your system',
+    'dl.mine': 'Your system',
+    'dl.get': 'Download',
+    'dl.s.win': 'Windows 10 and 11',
+    'dl.s.android': 'Android 8 or newer',
+    'dl.s.linux': 'Linux, 64‑bit',
+    'dl.deb.title': '.deb package for Ubuntu and Debian',
+    'dl.note.none': 'There is no version for iPhone or Mac yet — you can download one for another system:',
+    'dl.hint.android': 'Your phone may ask to allow “Install unknown apps” — allow it for your browser. This happens with every app that is not from Google Play.',
+    'dl.dec': '.',
+    'dl.mb': 'MB',
 
     // подвал
     'foot.slogan': 'Music. Nothing extra.',
@@ -298,7 +325,9 @@
     });
     // ?lang=… в адресе больше не нужен — выбор запомнен
     if (location.search.indexOf('lang=') > -1 && history.replaceState) {
-      history.replaceState(null, '', location.pathname + location.hash);
+      // убираем только lang=…, остальное (например ?os=… для проверки скачивания) оставляем
+      var q = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
+      history.replaceState(null, '', location.pathname + q + location.hash);
     }
     if (!silent) listeners.forEach(function (fn) { fn(l); });
   }

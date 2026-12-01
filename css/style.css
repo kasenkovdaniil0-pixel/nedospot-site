@@ -1612,6 +1612,100 @@ html.lang-swap .nav-tg span { opacity: 0; }
 .platform a { text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; transition: color 0.3s ease, text-decoration-color 0.3s ease; }
 .platform a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
+/* скачивание: три карточки систем (Windows, Android, Linux) */
+.dl-note[hidden], .dl-cards[hidden], .cta-row[hidden] { display: none; }
+.dl-note { max-width: 46ch; margin: 36px auto 0; font-size: 15px; color: var(--ink-2); }
+.dl-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 228px));
+  justify-content: center;
+  gap: 16px;
+  margin: 48px auto 0;
+  pointer-events: auto;
+  animation: dl-in 0.7s var(--ease, ease) both;
+}
+@keyframes dl-in { from { opacity: 0; transform: translateY(14px); } }
+.dl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px 22px;
+  border-radius: 24px;
+  background: rgba(14, 14, 15, 0.62);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+.dl-card:hover { transform: translateY(-4px); background: rgba(24, 24, 26, 0.72); box-shadow: inset 0 0 0 1px rgba(245, 242, 236, 0.28); }
+.dl-card.is-mine {
+  background: rgba(30, 30, 32, 0.78);
+  box-shadow: inset 0 0 0 1.5px rgba(245, 242, 236, 0.7), 0 30px 70px -30px rgba(255, 250, 240, 0.4);
+}
+.dl-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--milk, #f5f2ec);
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.dl-ico { width: 40px; height: 40px; color: var(--ink); flex: none; }
+.dl-txt { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 16px; }
+.dl-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.dl-sub { font-size: 13px; color: var(--ink-2); }
+.dl-meta { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+/* вся карточка нажимается как кнопка «Скачать» */
+.dl-btn::after { content: ''; position: absolute; inset: 0; border-radius: 24px; }
+.dl-btn svg { width: 15px; height: 15px; }
+.dl-card:hover .dl-btn { box-shadow: inset 0 0 0 1px rgba(245, 242, 236, 0.5); }
+.dl-card.is-mine .dl-btn { background: var(--milk, #f5f2ec); color: #0a0a0a; box-shadow: 0 10px 30px -12px rgba(255, 250, 240, 0.5); }
+.dl-extra {
+  position: relative;
+  z-index: 1;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-4);
+  text-underline-offset: 3px;
+}
+.dl-extra:hover { color: var(--ink); text-decoration-color: currentColor; }
+.dl-cards + .platform { margin-top: 28px; }
+.dl-cards[hidden] + .platform { margin-top: 22px; }
+
+/* телефон: карточки в столбик, значок слева, кнопка справа */
+@media (max-width: 720px) {
+  .dl-cards { grid-template-columns: minmax(0, 400px); gap: 14px; margin-top: 36px; }
+  .dl-card { flex-direction: row; align-items: center; gap: 14px; padding: 18px 16px; text-align: left; border-radius: 20px; }
+  .dl-card:hover { transform: none; }
+  .dl-badge { left: 18px; transform: translateY(-50%); }
+  .dl-ico { width: 32px; height: 32px; }
+  .dl-txt { align-items: flex-start; margin-top: 0; flex: 1; min-width: 0; gap: 2px; }
+  .dl-name { font-size: 18px; }
+  .dl-btn { margin-top: 0; padding: 10px 14px; font-size: 13px; }
+  .dl-btn::after { border-radius: 20px; }
+}
+
 /* ---------- NedoSpot Plus: тарифы и преимущества ---------- */
 
 .plus {
@@ -2337,4 +2431,8 @@ a.plan:hover .plan-buy svg { transform: translate(2px, -2px); }
   .faq-a,
   .faq-in p,
   .faq-ic { transition: none; }
+}
+@media (max-width: 400px) {
+  .dl-btn { padding: 12px; }
+  .dl-btn span { display: none; }
 }

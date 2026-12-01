@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NedoSpot — Музыка. Ничего лишнего.</title>
-  <meta name="description" content="NedoSpot — музыкальный плеер для Windows без рекламы: живые тексты песен, темы, плейлисты, караоке и ранги за музыку.">
+  <meta name="description" content="NedoSpot — музыкальный плеер для Windows, Linux и Android без рекламы: живые тексты песен, темы, плейлисты, караоке и ранги за музыку.">
   <meta name="theme-color" content="#050505">
   <meta property="og:title" content="NedoSpot — Музыка. Ничего лишнего.">
-  <meta property="og:description" content="Музыкальный плеер для Windows без рекламы и лишнего шума.">
+  <meta property="og:description" content="Музыкальный плеер для Windows, Linux и Android без рекламы и лишнего шума.">
   <meta property="og:image" content="assets/shots/main.webp">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=15">
   <script>
     /* язык — до отрисовки: тот же выбор, что на страницах документов */
     (function () {
@@ -76,6 +76,23 @@
     <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <!-- значки систем для карточек скачивания -->
+    <symbol id="i-os-win" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M3 5.4l7.4-1.1v7.1H3zM11.6 4.1L21 2.8v8.6h-9.4zM3 12.6h7.4v7.1L3 18.6zM11.6 12.6H21v8.6l-9.4-1.3z"/>
+    </symbol>
+    <symbol id="i-os-android" viewBox="0 0 24 24">
+      <path d="M4.5 19a7.5 7.5 0 0 1 15 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M7.6 12.1 6 9.5M16.4 12.1 18 9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="9.3" cy="15.6" r="1.1" fill="currentColor"/><circle cx="14.7" cy="15.6" r="1.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-os-linux" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.8c-2.2 0-3.6 1.8-3.6 4.2 0 1.3-.4 2.4-1.2 3.6C5.9 12.5 5 14.4 5 16.4 5 19.3 8 21 12 21s7-1.7 7-4.6c0-2-.9-3.9-2.2-5.8-.8-1.2-1.2-2.3-1.2-3.6 0-2.4-1.4-4.2-3.6-4.2z"/>
+        <path d="M9.5 12.4c-.9 1.2-1.4 2.6-1.4 3.9 0 1.9 1.8 2.9 3.9 2.9s3.9-1 3.9-2.9c0-1.3-.5-2.7-1.4-3.9"/>
+      </g>
+      <circle cx="10.6" cy="7" r=".9" fill="currentColor"/><circle cx="13.4" cy="7" r=".9" fill="currentColor"/>
+      <path d="M10.9 8.9h2.2L12 10.1z" fill="currentColor"/>
+    </symbol>
     <symbol id="i-win" viewBox="0 0 24 24">
       <rect x="3" y="4" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
       <path d="M8 21h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -169,7 +186,7 @@
       <div class="hero-shade" aria-hidden="true"></div>
 
       <div class="hero-inner" data-hero-parallax>
-        <span class="hero-eyebrow hero-fade" style="--d:.05s"><span class="dot"></span><span data-i="hero.eyebrow">Музыкальный плеер для Windows</span></span>
+        <span class="hero-eyebrow hero-fade" style="--d:.05s"><span class="dot"></span><span data-i="hero.eyebrow">Музыкальный плеер для Windows, Linux и Android</span></span>
         <h1 class="hero-title" aria-label="NedoSpot" data-letters>NedoSpot</h1>
         <p class="hero-slogan hero-fade" style="--d:.85s" data-i="hero.slogan">Музыка. <em>Ничего лишнего.</em></p>
         <p class="hero-desc hero-fade" style="--d:1s" data-i="hero.desc">Открой новый способ слушать музыку. Любимые треки, удобные инструменты и&nbsp;атмосфера, в&nbsp;которой хочется оставаться. Без рекламы и&nbsp;лишних ограничений интерфейса.</p>
@@ -185,7 +202,7 @@
         </div>
       </div>
 
-      <p class="hero-meta hero-fade" style="--d:1.6s">Windows 10 · 11</p>
+      <p class="hero-meta hero-fade" style="--d:1.6s" data-hero-meta>Windows · Android · Linux</p>
       <a class="scroll-cue hero-fade" style="--d:1.8s" href="#features" aria-label="Листай вниз" data-i-attr="aria-label:hero.scroll">
         <span class="line"></span>
       </a>
@@ -584,7 +601,7 @@
               </button>
             </h3>
             <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
-              <div class="faq-in"><p data-i="a.5">Сейчас NedoSpot работает на Windows 10 и 11. Скоро выйдут версии для Linux и Android.</p></div>
+              <div class="faq-in"><p data-i="a.5">NedoSpot работает на Windows 10 и 11, на Linux (64-бит) и на телефонах с Android 8 и новее.</p></div>
             </div>
           </div>
         </div>
@@ -605,9 +622,12 @@
             <span class="ico" aria-hidden="true"><svg><use href="#i-down"/></svg><svg><use href="#i-down"/></svg></span>
           </a>
         </div>
+        <!-- Выбор системы: три карточки (Windows, Android, Linux). Заполняет js/main.js, когда есть файлы для всех систем -->
+        <p class="dl-note" data-dl-note hidden></p>
+        <div class="dl-cards" data-dl-cards hidden></div>
         <p class="platform" data-reveal style="--d:550ms">
           <svg aria-hidden="true"><use href="#i-win"/></svg>
-          <span data-i="i.plat">Для Windows 10 и 11 (64-бит) · Linux — скоро · обновляется сам · <a href="https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases" target="_blank" rel="noopener">все версии</a></span>
+          <span data-i="i.plat">Windows · Android · Linux · обновляется сам · <a href="https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases" target="_blank" rel="noopener">все версии</a></span>
         </p>
       </div>
     </section>
@@ -688,7 +708,7 @@
   </div>
 
   <script src="js/flowers.js?v=5"></script>
-  <script src="js/i18n.js?v=3"></script>
-  <script src="js/main.js?v=11"></script>
+  <script src="js/i18n.js?v=6"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>

@@ -749,18 +749,109 @@
   onScroll();
   if (mText) onLang(function () { splitManifesto(); lastLit = -1; onScroll(); });
 
-  /* ---------- Ссылка на установщик последней версии ---------- */
+  /* ---------- Скачивание: карточки Windows / Android / Linux ---------- */
 
-  // Кнопки ведут на страницу последнего релиза на GitHub. Если GitHub отвечает —
-  // ставим прямую ссылку на установщик .exe и показываем номер версии.
-  var relVer = '';
-  var renderPlat = function () {
-    var plat = $('.platform span');
-    if (!relVer || !plat) return;
-    plat.innerHTML = T('plat.ver') + relVer + T('plat.rest') + '<a href="' + RELEASES + '" target="_blank" rel="noopener">' + T('plat.all') + '</a>';
-  };
-  onLang(renderPlat); // i18n уже поставил строку без версии — дописываем версию заново
+  // Файлы берутся из последнего выпуска на GitHub (NedoSpot-releases): .exe, .apk, .AppImage и .deb.
+  // Пока GitHub не ответил (или если не ответит) — кнопки ведут на страницу последнего выпуска.
   var releaseLinks = $$('[data-release]');
+
+  // Какая система у посетителя. Для проверки можно подставить ?os=win|linux|android|ios|mac в адрес.
+  var detectOS = function () {
+    var m = /[?&]os=(win|linux|android|ios|mac|other)\b/i.exec(location.search);
+    if (m) return m[1].toLowerCase();
+    var ua = navigator.userAgent || '';
+    var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (/android/i.test(ua + ' ' + p)) return 'android';
+    if (/iphone|ipad|ipod/i.test(ua) || (/mac/i.test(p) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/mac/i.test(p) || /mac os x/i.test(ua)) return 'mac';
+    if (/cros/i.test(ua)) return 'other';
+    if (/win/i.test(p) || /windows/i.test(ua)) return 'win';
+    if (/linux|x11/i.test(ua + ' ' + p)) return 'linux';
+    return 'other';
+  };
+
+  var fmtSize = function (b) {
+    var mb = b / 1048576;
+    return String(mb >= 100 ? Math.round(mb) : mb.toFixed(1)).replace('.', T('dl.dec')) + ' ' + T('dl.mb');
+  };
+  // Поменять метку перевода у элемента и сразу показать текст на текущем языке
+  var relabel = function (el, key) {
+    if (!el) return;
+    el.setAttribute('data-i', key);
+    el.innerHTML = T(key);
+  };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // files: { version, win, android, linux, deb } — у каждого файла { file, size, url }
+  var showDownloads = function (files) {
+    var os = detectOS();
+    var main = { win: 'win', linux: 'linux', android: 'android' }[os] || '';
+    if (main && !files[main]) main = '';
+    var cards = $('[data-dl-cards]');
+    var note = $('[data-dl-note]');
+    var installRow = $('#download .cta-row');
+    var platIcon = $('.platform svg');
+
+    // Кнопка на первом экране: сразу файл для своей системы, а для iPhone/Mac — переход к карточкам
+    releaseLinks.forEach(function (a) {
+      relabel($('[data-i]', a), 'dl.btn.' + (main || 'none'));
+      a.removeAttribute('target');
+      if (main) {
+        a.href = files[main].url;
+        a.title = files[main].file + ' · ' + fmtSize(files[main].size);
+      } else {
+        a.href = '#download';
+        a.removeAttribute('title');
+      }
+    });
+    // Внизу вместо одной кнопки — карточки, своя система подсвечена
+    if (installRow) installRow.hidden = true;
+    if (platIcon) platIcon.style.display = 'none';
+
+    var CARDS = [
+      { k: 'win', name: 'Windows', icon: 'i-os-win', type: '.exe' },
+      { k: 'android', name: 'Android', icon: 'i-os-android', type: '.apk' },
+      { k: 'linux', name: 'Linux', icon: 'i-os-linux', type: 'AppImage' }
+    ];
+
+    var render = function () {
+      if (cards) {
+        cards.innerHTML = CARDS.filter(function (c) { return files[c.k]; }).map(function (c) {
+          var f = files[c.k];
+          var mine = c.k === main;
+          var extra = c.k === 'linux' && files.deb
+            ? ' · <a class="dl-extra" href="' + esc(files.deb.url) + '" title="' + esc(T('dl.deb.title')) + ' · ' + fmtSize(files.deb.size) + '">.deb</a>'
+            : '';
+          var tip = c.k === 'android' ? T('dl.hint.android') : f.file;
+          return '<div class="dl-card' + (mine ? ' is-mine' : '') + '">' +
+            (mine ? '<span class="dl-badge">' + T('dl.mine') + '</span>' : '') +
+            '<svg class="dl-ico" aria-hidden="true"><use href="#' + c.icon + '"/></svg>' +
+            '<span class="dl-txt">' +
+              '<span class="dl-name">' + c.name + '</span>' +
+              '<span class="dl-sub">' + T('dl.s.' + c.k) + '</span>' +
+              '<span class="dl-meta">' + c.type + ' · ' + fmtSize(f.size) + extra + '</span>' +
+            '</span>' +
+            '<a class="dl-btn" href="' + esc(f.url) + '" title="' + esc(tip) + '" aria-label="' + esc(T('dl.btn.' + c.k)) + '">' +
+              '<span>' + T('dl.get') + '</span><svg aria-hidden="true"><use href="#i-down"/></svg>' +
+            '</a>' +
+          '</div>';
+        }).join('');
+        cards.hidden = false;
+      }
+      if (note) {
+        note.hidden = !!main;
+        note.innerHTML = main ? '' : T('dl.note.none');
+      }
+      var plat = $('.platform span');
+      if (plat) {
+        plat.innerHTML = T('plat.ver') + esc(files.version) +
+          ' · <a href="' + RELEASES + '" target="_blank" rel="noopener">' + T('plat.all') + '</a>';
+      }
+    };
+    render();
+    onLang(render);
+  };
+
   if (releaseLinks.length && window.fetch) {
     var ctrl = 'AbortController' in window ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
@@ -769,15 +860,18 @@
       .then(function (data) {
         clearTimeout(timer);
         if (!data || !data.assets) return;
-        var exe = data.assets.filter(function (a) { return /\.exe$/i.test(a.name) && !/blockmap/i.test(a.name); })[0];
-        if (!exe) return;
-        releaseLinks.forEach(function (a) {
-          a.href = exe.browser_download_url;
-          a.removeAttribute('target');
-          a.title = exe.name;
-        });
-        relVer = (data.tag_name || '').replace(/^v/, '').replace(/[^0-9a-z.\-]/gi, '');
-        renderPlat();
+        var find = function (re) {
+          var a = data.assets.filter(function (x) { return re.test(x.name) && !/blockmap/i.test(x.name); })[0];
+          return a ? { file: a.name, size: a.size, url: a.browser_download_url } : null;
+        };
+        var files = {
+          version: (data.tag_name || '').replace(/^v/, '').replace(/[^0-9a-z.\-]/gi, ''),
+          win: find(/\.exe$/i),
+          android: find(/\.apk$/i),
+          linux: find(/\.AppImage$/i),
+          deb: find(/\.deb$/i)
+        };
+        if (files.win || files.android || files.linux) showDownloads(files);
       })
       .catch(function () { clearTimeout(timer); });
   }
