@@ -12,7 +12,9 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var RELEASES = 'https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases';
-  var RELEASES_API = 'https://api.github.com/repos/kasenkovdaniil0-pixel/NedoSpot-releases/releases/latest';
+  // все выпуски (не только последний): программа для ПК — в выпусках vX.Y.Z, для телефона — в android-vX.Y.Z,
+  // а Linux пересобирается не каждый раз — для каждой системы берём самый свежий выпуск, где есть её файл
+  var RELEASES_API = 'https://api.github.com/repos/kasenkovdaniil0-pixel/NedoSpot-releases/releases?per_page=100';
 
   // Перевод (js/i18n.js): T('ключ') — строка на текущем языке; onLang — что обновить при смене языка
   var I18N = window.NSi18n || { t: function (k) { return k; }, lang: function () { return 'ru'; }, set: function () {}, on: function () {} };
@@ -885,14 +887,14 @@
   // Файлы текущего выпуска вписаны прямо в сайт: карточки видны сразу и даже без ответа GitHub
   // (у GitHub лимит — 60 запросов в час с одного адреса, в мобильном интернете он быстро кончается).
   // При новом выпуске обновить этот список; до этого GitHub сам подставит более новую версию, если ответит.
-  var DL_BASE = 'https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases/download/v1.0.1/';
-  var dlFile = function (name, size) { return { file: name, size: size, url: DL_BASE + name }; };
+  var DL = 'https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases/download/';
+  var dlFile = function (tag, name, size) { return { file: name, size: size, url: DL + tag + '/' + name }; };
   var BUILT_IN = {
-    version: '1.0.1',
-    win: dlFile('NedoSpot-Setup-1.0.1.exe', 197318246),
-    android: dlFile('NedoSpot-Android-1.0.0.apk', 19044891),
-    linux: dlFile('NedoSpot-1.0.1.AppImage', 224103613),
-    deb: dlFile('NedoSpot-1.0.1-amd64.deb', 193546980)
+    version: '1.0.5',
+    win: dlFile('v1.0.5', 'NedoSpot-Setup-1.0.5.exe', 197327339),
+    android: dlFile('android-v1.0.5', 'NedoSpot-Android-1.0.5.apk', 19049463),
+    linux: dlFile('v1.0.1', 'NedoSpot-1.0.1.AppImage', 224103613),
+    deb: dlFile('v1.0.1', 'NedoSpot-1.0.1-amd64.deb', 193546980)
   };
   if (releaseLinks.length) showDownloads(BUILT_IN);
 
@@ -903,20 +905,30 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         clearTimeout(timer);
-        if (!data || !data.assets) return;
+        if (!Array.isArray(data)) return;
+        // обычные выпуски (не черновики и не тестовые)
+        var list = data.filter(function (r) { return r && !r.draft && !r.prerelease && Array.isArray(r.assets); });
+        // GitHub сортирует по дате коммита метки, а не выпуска (android-v… встают в конец) — сортируем сами
+        list.sort(function (a, b) { return Date.parse(b.published_at || b.created_at || 0) - Date.parse(a.published_at || a.created_at || 0); });
         var find = function (re) {
-          var a = data.assets.filter(function (x) { return re.test(x.name) && !/blockmap/i.test(x.name); })[0];
-          return a ? { file: a.name, size: a.size, url: a.browser_download_url } : null;
+          for (var i = 0; i < list.length; i++) {
+            var a = list[i].assets.filter(function (x) { return re.test(x.name) && !/blockmap/i.test(x.name); })[0];
+            if (a) return { file: a.name, size: a.size, url: a.browser_download_url };
+          }
+          return null;
         };
+        var pc = list.filter(function (r) { return /^v\d/.test(r.tag_name || ''); })[0];
         var files = {
-          version: (data.tag_name || '').replace(/^v/, '').replace(/[^0-9a-z.\-]/gi, ''),
+          version: pc ? String(pc.tag_name).replace(/^v/, '').replace(/[^0-9a-z.\-]/gi, '') : '',
           win: find(/\.exe$/i),
           android: find(/\.apk$/i),
           linux: find(/\.AppImage$/i),
           deb: find(/\.deb$/i)
         };
-        // перерисовываем, только если на GitHub вышла другая версия и в ней есть файлы
-        if (files.version && files.version !== BUILT_IN.version && (files.win || files.android || files.linux)) showDownloads(files);
+        // перерисовываем, только если что-то новее вписанного; пропавший файл берём из вписанного
+        ['win', 'android', 'linux', 'deb'].forEach(function (k) { if (!files[k]) files[k] = BUILT_IN[k]; });
+        var same = files.version === BUILT_IN.version && ['win', 'android', 'linux', 'deb'].every(function (k) { return files[k].url === BUILT_IN[k].url; });
+        if (files.version && !same) showDownloads(files);
       })
       .catch(function () { clearTimeout(timer); });
   }
