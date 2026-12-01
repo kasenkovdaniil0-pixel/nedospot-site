@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
   <script>
     /* язык — до отрисовки: тот же выбор, что на страницах документов */
     (function () {
@@ -190,7 +190,11 @@
         <h1 class="hero-title" aria-label="NedoSpot" data-letters>NedoSpot</h1>
         <p class="hero-slogan hero-fade" style="--d:.85s" data-i="hero.slogan">Музыка. <em>Ничего лишнего.</em></p>
         <p class="hero-desc hero-fade" style="--d:1s" data-i="hero.desc">Открой новый способ слушать музыку. Любимые треки, удобные инструменты и&nbsp;атмосфера, в&nbsp;которой хочется оставаться. Без рекламы и&nbsp;лишних ограничений интерфейса.</p>
-        <div class="hero-actions hero-fade" style="--d:1.15s">
+        <!-- Выбор системы: три карточки (Windows, Android, Linux). Заполняет js/main.js и прячет кнопки ниже -->
+        <p class="dl-note hero-fade" style="--d:1.1s" data-dl-note hidden></p>
+        <div class="dl-cards dl-cards-hero hero-fade" style="--d:1.15s" id="get" data-dl-cards hidden></div>
+        <!-- без скриптов — обычные кнопки -->
+        <div class="hero-actions hero-fade" style="--d:1.15s" data-hero-actions>
           <a class="btn btn-primary" data-release href="https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases/latest" target="_blank" rel="noopener" data-magnetic>
             <span data-i="btn.dl">Скачать NedoSpot</span>
             <span class="ico" aria-hidden="true"><svg><use href="#i-down"/></svg><svg><use href="#i-down"/></svg></span>
@@ -200,8 +204,6 @@
             <svg class="chev" width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg>
           </a>
         </div>
-        <!-- Выбор системы на первом экране: Windows / Android / Linux. Заполняет js/main.js -->
-        <div class="hero-os hero-fade" style="--d:1.3s" data-hero-os hidden></div>
       </div>
 
       <p class="hero-meta hero-fade" style="--d:1.6s" data-hero-meta>Windows · Android · Linux</p>
@@ -624,9 +626,14 @@
             <span class="ico" aria-hidden="true"><svg><use href="#i-down"/></svg><svg><use href="#i-down"/></svg></span>
           </a>
         </div>
-        <!-- Выбор системы: три карточки (Windows, Android, Linux). Заполняет js/main.js, когда есть файлы для всех систем -->
-        <p class="dl-note" data-dl-note hidden></p>
-        <div class="dl-cards" data-dl-cards hidden></div>
+        <!-- Плашки систем (заполняет js/main.js) и «Узнать больше» -->
+        <div class="os-row" data-reveal style="--d:480ms">
+          <span class="os-list" data-hero-os hidden></span>
+          <a class="os-chip os-more" href="#features">
+            <span data-i="hero.more">Узнать больше</span>
+            <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+        </div>
         <p class="platform" data-reveal style="--d:550ms">
           <svg aria-hidden="true"><use href="#i-win"/></svg>
           <span data-i="i.plat">Windows · Android · Linux · обновляется сам · <a href="https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases" target="_blank" rel="noopener">все версии</a></span>
@@ -711,6 +718,6 @@
 
   <script src="js/flowers.js?v=5"></script>
   <script src="js/i18n.js?v=6"></script>
-  <script src="js/main.js?v=16"></script>
+  <script src="js/main.js?v=17"></script>
 </body>
 </html>

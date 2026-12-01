@@ -790,10 +790,10 @@
     if (main && !files[main]) main = '';
     var cards = $('[data-dl-cards]');
     var note = $('[data-dl-note]');
-    var installRow = $('#download .cta-row');
+    var heroActions = $('[data-hero-actions]');
     var platIcon = $('.platform svg');
 
-    // Кнопка на первом экране: сразу файл для своей системы, а для iPhone/Mac — переход к карточкам
+    // Кнопки «Скачать для …» (внизу; наверху — запасная без скриптов): файл своей системы, для iPhone/Mac — к карточкам
     releaseLinks.forEach(function (a) {
       relabel($('[data-i]', a), 'dl.btn.' + (main || 'none'));
       a.removeAttribute('target');
@@ -801,12 +801,12 @@
         a.href = files[main].url;
         a.title = files[main].file + ' · ' + fmtSize(files[main].size);
       } else {
-        a.href = '#download';
+        a.href = '#get';
         a.removeAttribute('title');
       }
     });
-    // Внизу вместо одной кнопки — карточки, своя система подсвечена
-    if (installRow) installRow.hidden = true;
+    // Наверху вместо кнопок — карточки, своя система подсвечена
+    if (heroActions) heroActions.hidden = true;
     if (platIcon) platIcon.style.display = 'none';
 
     var CARDS = [
@@ -818,7 +818,7 @@
     var heroOs = $('[data-hero-os]');
 
     var render = function () {
-      // первый экран: три кнопки систем под «Скачать», своя подсвечена
+      // внизу: плашки систем под большой кнопкой «Скачать» (рядом — «Узнать больше»), своя подсвечена
       if (heroOs) {
         heroOs.innerHTML = CARDS.filter(function (c) { return files[c.k]; }).map(function (c) {
           var f = files[c.k];

@@ -1690,8 +1690,6 @@ html.lang-swap .nav-tg span { opacity: 0; }
   text-underline-offset: 3px;
 }
 .dl-extra:hover { color: var(--ink); text-decoration-color: currentColor; }
-.dl-cards + .platform { margin-top: 28px; }
-.dl-cards[hidden] + .platform { margin-top: 22px; }
 
 /* телефон: карточки в столбик, значок слева, кнопка справа */
 @media (max-width: 720px) {
@@ -2437,9 +2435,24 @@ a.plan:hover .plan-buy svg { transform: translate(2px, -2px); }
   .dl-btn span { display: none; }
 }
 
-/* первый экран: выбор системы под кнопкой «Скачать» */
-.hero-os[hidden] { display: none; }
-.hero-os { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+/* «Установка»: плашки систем под большой кнопкой «Скачать» и «Узнать больше» */
+.os-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; pointer-events: auto; }
+.os-list { display: contents; }
+.os-list[hidden] { display: none; }
+.os-more .chev { width: 14px; height: 14px; opacity: 0.6; }
+.os-more:hover .chev { opacity: 1; }
+
+/* первый экран: карточки систем вместо кнопок */
+.hero-actions[hidden] { display: none; }
+.dl-cards-hero { margin-top: 34px; scroll-margin-top: 120px; }
+@media (min-width: 721px) {
+  .dl-cards-hero .dl-card { padding: 22px 18px 18px; }
+  .dl-cards-hero .dl-ico { width: 30px; height: 30px; }
+  .dl-cards-hero .dl-txt { margin-top: 10px; gap: 3px; }
+  .dl-cards-hero .dl-name { font-size: 20px; }
+  .dl-cards-hero .dl-btn { margin-top: 14px; padding: 9px 20px; }
+}
+.hero .dl-note { margin: 30px auto 0; }
 .os-chip {
   display: inline-flex;
   align-items: center;
