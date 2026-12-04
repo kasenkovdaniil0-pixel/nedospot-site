@@ -890,11 +890,11 @@
   var DL = 'https://github.com/kasenkovdaniil0-pixel/NedoSpot-releases/releases/download/';
   var dlFile = function (tag, name, size) { return { file: name, size: size, url: DL + tag + '/' + name }; };
   var BUILT_IN = {
-    version: '1.0.6',
-    win: dlFile('v1.0.6', 'NedoSpot-Setup-1.0.6.exe', 197358844),
-    android: dlFile('android-v1.0.6', 'NedoSpot-Android-1.0.6.apk', 19076851),
-    linux: dlFile('v1.0.6', 'NedoSpot-1.0.6.AppImage', 224148889),
-    deb: dlFile('v1.0.6', 'NedoSpot-1.0.6-amd64.deb', 193585328)
+    version: '1.0.7',
+    win: dlFile('v1.0.7', 'NedoSpot-Setup-1.0.7.exe', 197359946),
+    android: dlFile('android-v1.0.7', 'NedoSpot-Android-1.0.7.apk', 19077831),
+    linux: dlFile('v1.0.7', 'NedoSpot-1.0.7.AppImage', 224148978),
+    deb: dlFile('v1.0.7', 'NedoSpot-1.0.7-amd64.deb', 193587560)
   };
   if (releaseLinks.length) showDownloads(BUILT_IN);
 
